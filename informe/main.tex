@@ -1,0 +1,49 @@
+% Informe Test 3 U4 — Experimento controlado con PyTorch
+% Compilar: pdflatex main && bibtex main && pdflatex main && pdflatex main
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.6cm,top=1.4cm,bottom=1.6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{subfigure}
+\usepackage{booktabs}
+\usepackage[detect-all]{siunitx}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[font=small,labelfont=bf,skip=3pt]{caption}
+\usepackage{microtype}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\sisetup{output-decimal-marker={.}, group-separator={\,}}
+\titlespacing*{\section}{0pt}{5pt}{2pt}
+\titlespacing*{\subsection}{0pt}{4pt}{1pt}
+\titleformat*{\section}{\large\bfseries}
+\titleformat*{\subsection}{\normalsize\bfseries}
+\setlist{nosep,leftmargin=*}
+\setlength{\parskip}{1pt}
+\setlength{\textfloatsep}{6pt}
+\setlength{\floatsep}{4pt}
+\setlength{\abovecaptionskip}{2pt}
+% Nombres en español (sin depender de babel-spanish)
+\renewcommand{\abstractname}{Resumen}
+\renewcommand{\figurename}{Figura}
+\renewcommand{\tablename}{Cuadro}
+\renewcommand{\refname}{Referencias}
+
+\title{\vspace{-8mm}\textbf{Test 3 U4: comparación controlada de dos MLP y la referencia de Euler--Bernoulli para la deflexión de vigas en voladizo}\vspace{-2mm}}
+\author{Luis Muñoz}
+\date{\small 17 de diciembre de 2026\vspace{-4mm}}
+
+\begin{document}
+\maketitle
+\input{main_sections}
+
+\vspace{-1mm}
+{\footnotesize
+\bibliographystyle{plainnat}
+\setlength{\bibsep}{0pt}
+\bibliography{referencias}
+}
+\end{document}

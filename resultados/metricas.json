@@ -1,0 +1,327 @@
+{
+  "autor": "Luis Muñoz",
+  "semilla": 2026,
+  "semillas_sensibilidad": [
+    2026,
+    2027,
+    2028,
+    2029,
+    2030
+  ],
+  "datos": {
+    "archivo": "datos_experimento_test10.csv",
+    "sha256": "8a5e26a2de9cf852f97760ba8837c685767497f68009518d527637188bff8fc2",
+    "filas": 100,
+    "vigas": 20,
+    "origen": "entregado por el curso"
+  },
+  "entradas": [
+    "L_m",
+    "b_m",
+    "h_m",
+    "E_Pa",
+    "P_N"
+  ],
+  "objetivo": "delta_mm [mm]",
+  "particion": {
+    "metodo": "por beam_id, permutacion np.random.default_rng(2026)",
+    "train": [
+      "V026",
+      "V027",
+      "V028",
+      "V032",
+      "V034",
+      "V035",
+      "V037",
+      "V038",
+      "V039",
+      "V040",
+      "V041",
+      "V044"
+    ],
+    "validation": [
+      "V029",
+      "V031",
+      "V042",
+      "V043"
+    ],
+    "test": [
+      "V030",
+      "V033",
+      "V036",
+      "V045"
+    ],
+    "filas": {
+      "train": 60,
+      "validation": 20,
+      "test": 20
+    },
+    "interseccion_vacia": true
+  },
+  "preprocesamiento": "z-score de entradas y objetivo con media/desv. de train",
+  "variable_modificada": "width (neuronas por capa oculta)",
+  "configuraciones": {
+    "A": {
+      "width": 16,
+      "depth": 2,
+      "lr": 0.001,
+      "epochs": 3000,
+      "optimizer": "Adam",
+      "loss": "MSE (y estandarizada)",
+      "activation": "ReLU",
+      "weight_decay": 0.0,
+      "batch": "full-batch",
+      "init_seed": 2026,
+      "seleccion_epoca": "min RMSE validation (restaura pesos)"
+    },
+    "B": {
+      "width": 64,
+      "depth": 2,
+      "lr": 0.001,
+      "epochs": 3000,
+      "optimizer": "Adam",
+      "loss": "MSE (y estandarizada)",
+      "activation": "ReLU",
+      "weight_decay": 0.0,
+      "batch": "full-batch",
+      "init_seed": 2026,
+      "seleccion_epoca": "min RMSE validation (restaura pesos)"
+    }
+  },
+  "mejor_epoca": {
+    "A": 1448,
+    "B": 199
+  },
+  "parametros": {
+    "A": 385,
+    "B": 4609
+  },
+  "seleccion_por_validation": "A",
+  "metricas_mm": {
+    "A": {
+      "train": {
+        "MAE_mm": 0.0035127873478628677,
+        "RMSE_mm": 0.006010886184237635
+      },
+      "validation": {
+        "MAE_mm": 0.12782871761966222,
+        "RMSE_mm": 0.22436885993989758
+      },
+      "test": {
+        "MAE_mm": 1.7997353854123088,
+        "RMSE_mm": 3.238585425947393
+      }
+    },
+    "B": {
+      "train": {
+        "MAE_mm": 0.008384866728627727,
+        "RMSE_mm": 0.012293733776257481
+      },
+      "validation": {
+        "MAE_mm": 0.22463575891640436,
+        "RMSE_mm": 0.3009410631818094
+      },
+      "test": {
+        "MAE_mm": 1.934655396488279,
+        "RMSE_mm": 3.468963054407372
+      }
+    },
+    "EB": {
+      "train": {
+        "MAE_mm": 0.016155320197586646,
+        "RMSE_mm": 0.018541275614033386
+      },
+      "validation": {
+        "MAE_mm": 0.01760955677953324,
+        "RMSE_mm": 0.021130570980128126
+      },
+      "test": {
+        "MAE_mm": 0.03668884965607487,
+        "RMSE_mm": 0.05414479199219945
+      }
+    }
+  },
+  "ic95_bootstrap_test_por_viga": {
+    "A": {
+      "MAE_mm": [
+        0.17395378468689573,
+        4.508411459344944
+      ],
+      "RMSE_mm": [
+        0.19637770054677472,
+        5.535548010039794
+      ]
+    },
+    "B": {
+      "MAE_mm": [
+        0.12058940192796128,
+        4.834378365715863
+      ],
+      "RMSE_mm": [
+        0.13109240591246582,
+        5.913490355853535
+      ]
+    },
+    "EB": {
+      "MAE_mm": [
+        0.019810539556146447,
+        0.06391117509633096
+      ],
+      "RMSE_mm": [
+        0.021920014224857128,
+        0.08567454897412723
+      ]
+    }
+  },
+  "sensibilidad_semilla_val_RMSE_mm": {
+    "A": {
+      "valores": [
+        0.22436885993989758,
+        0.27493983645313225,
+        0.24474615124303334,
+        0.35938114623792633,
+        0.2932909916174161
+      ],
+      "media": 0.2793453970982811,
+      "desv": 0.052055588468274565
+    },
+    "B": {
+      "valores": [
+        0.3009410631818094,
+        0.2279421109471979,
+        0.3700282940226786,
+        0.24384808054704663,
+        0.23695482823457972
+      ],
+      "media": 0.27594287538666246,
+      "desv": 0.05985647929894239
+    }
+  },
+  "casos_error_importante": [
+    {
+      "caso": "1: max |err| MLP",
+      "beam_id": "V045",
+      "case_id": "C05",
+      "L_h": 10.5663,
+      "delta_mm": 12.86635,
+      "pred_A": 3.54841,
+      "pred_B": 3.05221,
+      "pred_EB": 12.69762,
+      "err_A": -9.31794,
+      "err_rel_sel_%": -72.42102,
+      "err_EB": -0.16873,
+      "err_rel_EB_%": -1.31139,
+      "fuera_rango_train": [
+        "L_m",
+        "b_m",
+        "h_m",
+        "P_N",
+        "L_h"
+      ]
+    },
+    {
+      "caso": "2: max |err rel| EB",
+      "beam_id": "V036",
+      "case_id": "C05",
+      "L_h": 3.80646,
+      "delta_mm": 0.56553,
+      "pred_A": 0.28372,
+      "pred_B": 0.36955,
+      "pred_EB": 0.53281,
+      "err_A": -0.2818,
+      "err_rel_sel_%": -49.83009,
+      "err_EB": -0.03272,
+      "err_rel_EB_%": -5.78497,
+      "fuera_rango_train": [
+        "P_N"
+      ]
+    },
+    {
+      "caso": "3: max |err| MLP en dominio",
+      "beam_id": "V036",
+      "case_id": "C04",
+      "L_h": 3.80646,
+      "delta_mm": 0.46424,
+      "pred_A": 0.19557,
+      "pred_B": 0.30529,
+      "pred_EB": 0.44401,
+      "err_A": -0.26867,
+      "err_rel_sel_%": -57.87303,
+      "err_EB": -0.02023,
+      "err_rel_EB_%": -4.35817,
+      "fuera_rango_train": []
+    }
+  ],
+  "post_hoc_test_por_dominio": {
+    "test_en_dominio": {
+      "A": {
+        "MAE_mm": 0.16197063659658126,
+        "RMSE_mm": 0.1844600466505952
+      },
+      "B": {
+        "MAE_mm": 0.11221299468726374,
+        "RMSE_mm": 0.12176716308518527
+      },
+      "EB": {
+        "MAE_mm": 0.01837665149949313,
+        "RMSE_mm": 0.02037036027013594
+      },
+      "vigas": [
+        "V030",
+        "V036"
+      ]
+    },
+    "test_fuera_dominio": {
+      "A": {
+        "MAE_mm": 3.1397247253524494,
+        "RMSE_mm": 4.363719031492248
+      },
+      "B": {
+        "MAE_mm": 3.425744634325474,
+        "RMSE_mm": 4.676251881764965
+      },
+      "EB": {
+        "MAE_mm": 0.051671557238732665,
+        "RMSE_mm": 0.0706454693906994
+      },
+      "vigas": [
+        "V033",
+        "V036",
+        "V045"
+      ]
+    }
+  },
+  "dominio_train": {
+    "L_m": [
+      2.30653,
+      4.73206
+    ],
+    "b_m": [
+      0.25557,
+      0.44866
+    ],
+    "h_m": [
+      0.47541,
+      0.76038
+    ],
+    "E_Pa": [
+      27311658947.7,
+      36905352170.3
+    ],
+    "P_N": [
+      3392.83,
+      23736.97
+    ],
+    "L_h": [
+      3.5068129295597106,
+      7.710334388330811
+    ]
+  },
+  "versiones": {
+    "python": "3.13.18",
+    "torch": "2.15.0+cu132",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "matplotlib": "3.11.2"
+  }
+}
